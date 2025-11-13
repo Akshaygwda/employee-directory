@@ -1,0 +1,25 @@
+<div class="sidebar">
+  <div class="logo-details">
+    <i class="bx bxl-c-plus-plus icon"></i>
+    <div class="logo_name">Employee-Directory</div>
+    <i class="bx bx-menu" id="btn" (click)="onHamburgerClick($event)"></i>
+  </div>
+  <ul class="nav-list">
+    <li>
+      <a routerLink="/upload" routerLinkActive="active">
+        <i class="bx bx-grid-alt"></i>
+        <span class="links_name">Employee</span>
+      </a>
+      <span class="tooltip">Employee</span>
+    </li>
+    <li class="profile">
+      <div class="profile-details">
+        <div class="name_job">
+          <div class="name">Akshay M</div>
+          <div class="job">Web Developer</div>
+        </div>
+      </div>
+      <i class="bx bx-user-circle" id="log_out"></i>
+    </li>
+  </ul>
+</div>

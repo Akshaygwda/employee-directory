@@ -1,0 +1,187 @@
+<div class="container-fluid">
+  <!-- Search Card -->
+  <div class="card search-card mb-4">
+    <h2>Employee Directory</h2>
+    <div class="search-bar d-flex flex-wrap gap-2 mb-2">
+      <input
+        class="form-control"
+        placeholder="Search By Name"
+        [(ngModel)]="searchName"
+      />
+      <input
+        class="form-control"
+        placeholder="Search By Department"
+        [(ngModel)]="searchDept"
+      />
+      <div class="buttons d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary" (click)="search()" [disabled]="!searchName && !searchDept">Search</button>
+        <button class="btn btn-secondary" (click)="clear()" [disabled]="!searchName && !searchDept">Clear</button>
+        <button class="btn btn-success" (click)="openAddModal()">
+          Add Employee
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card table-card p-3">
+    <div class="table-responsive">
+        <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+      <table class="table table-striped table-hover" *ngIf="!loading && employees.length">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Join Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of employees">
+            <td>{{ e.id }}</td>
+            <td>{{ e.name }}</td>
+            <td>{{ e.department }}</td>
+            <td>{{ e.email }}</td>
+            <td>{{ e.joinDate }}</td>
+            <td>
+              <button
+                class="btn btn-warning btn-sm me-1"
+                (click)="openEditModal(e)"
+              >
+                Edit
+              </button>
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="openDeleteModal(e)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!employees.length" class="text-center py-3 text-muted">
+        No employees found.
+      </p>
+    </div>
+  </div>
+  <ng-template #employeeModal let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">
+        {{ selectedEmployee ? "Edit Employee" : "Add Employee" }}
+      </h5>
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      ></button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="mb-3">
+          <label>Name</label>
+          <input type="text" class="form-control" formControlName="name" />
+          <div
+            *ngIf="form.get('name')?.touched && form.get('name')?.invalid"
+            class="text-danger mt-1"
+          >
+            Name is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Department</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="department"
+          />
+          <div
+            *ngIf="
+              form.get('department')?.touched && form.get('department')?.invalid
+            "
+            class="text-danger mt-1"
+          >
+            Department is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" formControlName="email" />
+          <div
+            *ngIf="form.get('email')?.touched && form.get('email')?.invalid"
+            class="text-danger mt-1"
+          >
+            <div *ngIf="form.get('email')?.errors?.['required']">
+              Email is required.
+            </div>
+            <div *ngIf="form.get('email')?.errors?.['email']">
+              Please enter a valid email.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Join Date</label>
+          <input type="date" class="form-control" formControlName="joinDate" />
+          <div
+            *ngIf="
+              form.get('joinDate')?.touched && form.get('joinDate')?.invalid
+            "
+            class="text-danger mt-1"
+          >
+            Join Date is required.
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button
+            type="submit"
+            class="btn btn-success"
+            [disabled]="form.invalid"
+          >
+            {{ selectedEmployee ? "Update" : "Save" }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="modal.dismiss()"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </ng-template>
+  <ng-template #deleteModal let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">Delete Employee</h5>
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      ></button>
+    </div>
+    <div class="modal-body">
+      Are you sure you want to delete
+      <strong>{{ selectedEmployee?.name }}</strong
+      >?
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+        Delete
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+        Cancel
+      </button>
+    </div>
+  </ng-template>
+</div>

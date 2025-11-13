@@ -1,0 +1,182 @@
+.main-content {
+    margin-left: 78px;
+    padding: 2rem;
+    transition: margin-left 0.5s ease;
+
+    .sidebar.open & {
+      margin-left: 250px;
+    }
+  
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 100vh;
+    background-color: transparent;
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .card {
+    background-color: transparent;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: black;
+  }
+  
+  .search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  
+    input {
+      flex: 1 1 250px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+    }
+  
+    .buttons {
+      display: flex;
+      gap: 0.5rem;
+  
+      button {
+        padding: 0.55rem 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: black;
+        background-color: #1976d2; 
+      }
+  
+      button:hover {
+        opacity: 0.85;
+      }
+  
+      .add {
+        background-color: #2e7d32; 
+      }
+    }
+  }
+  
+  .table-card {
+    overflow-x: auto;
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+  
+      th {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid #2e2c44;
+        color: #fff;
+      }
+      td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid #2e2c44;
+        color: black;
+      }
+  
+      th {
+        background-color: #1d1b31;
+        font-weight: 600;
+      }
+  
+      tr:hover {
+        background-color: beige;
+      }
+  
+      td button {
+        padding: 0.35rem 0.65rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        margin-right: 0.3rem;
+        color: #fff;
+        transition: all 0.2s ease;
+      }
+  
+      td button.edit {
+        background-color: #ff9800;
+      }
+      td button.edit:hover {
+        background-color: #e68a00;
+      }
+  
+      td button.delete {
+        background-color: #d32f2f; 
+      }
+      td button.delete:hover {
+        background-color: #b71c1c;
+      }
+    }
+  
+    p {
+      text-align: center;
+      color: #bbb;
+      margin-top: 1rem;
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0;
+      padding: 1rem;
+    }
+  
+    .search-bar {
+      flex-direction: column;
+  
+      .buttons {
+        flex-wrap: wrap;
+        button {
+          width: 100%;
+        }
+      }
+    }
+  
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+  
+    thead tr {
+      display: none;
+    }
+  
+    tbody tr {
+      border: 1px solid #2e2c44;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+    }
+  
+    tbody td {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem;
+      border-bottom: none;
+    }
+  
+    tbody td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #bbb;
+    }
+  }
